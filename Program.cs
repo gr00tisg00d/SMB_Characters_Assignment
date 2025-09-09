@@ -86,15 +86,27 @@ else
                     // input character description
                     Console.WriteLine("Enter description:");
                     string? Description = Console.ReadLine();
-                    // Console.WriteLine($"{Id}, {Name}, {Description}");
+                    // input character species
+                    Console.WriteLine("Enter species:");
+                    string? Specie = Console.ReadLine();
+                    // input character first appearance
+                    Console.WriteLine("Enter First-Appearance:");
+                    string? FirstAppear = Console.ReadLine();
+                    // input character year created
+                    Console.WriteLine("Enter Year-Created:");
+                    Int32 YearCreate = Int32.Parse(Console.ReadLine() ?? "0");
                     // create file from data
                     StreamWriter sw = new(file, true);
-                    sw.WriteLine($"{Id},{Name},{Description}");
+                    sw.WriteLine($"{Id},{Name},{Description}, {Species}, {FirstAppearance}, {YearCreated}");
                     sw.Close();
                     // add new character details to Lists
                     Ids.Add(Id);
                     Names.Add(Name);
                     Descriptions.Add(Description);
+                    Species.Add(Specie);
+                    FirstAppearance.Add(FirstAppear);
+                    YearCreated.Add(YearCreate);
+
                     // log transaction
                     logger.Info($"Character id {Id} added");
                 }
