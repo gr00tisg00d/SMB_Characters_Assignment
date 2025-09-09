@@ -10,3 +10,13 @@ Console.WriteLine("Hello World!");
 
 logger.Info("Program ended");
 
+string file = "dk.csv";
+// make sure movie file exists
+if (!File.Exists(file))
+{
+    logger.Error("File does not exist: {File}", file);
+}
+else
+{
+    // TODO: create user menu
+}
