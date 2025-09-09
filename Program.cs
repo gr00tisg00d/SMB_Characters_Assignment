@@ -1,4 +1,4 @@
-﻿﻿using NLog;
+﻿using NLog;
 string path = Directory.GetCurrentDirectory() + "//nlog.config";
 
 // create instance of Logger
@@ -19,7 +19,10 @@ else
     List<UInt64> Ids = [];
     List<string> Names = [];
     List<string?> Descriptions = [];
-        // to populate the lists with data, read from the data file
+    List<string?> Species = [];
+    List<string?> FirstAppearance = [];
+    List<Int32> YearCreated = [];
+    // to populate the lists with data, read from the data file
     try
     {
         StreamReader sr = new(file);
@@ -28,7 +31,7 @@ else
         while (!sr.EndOfStream)
         {
             string? line = sr.ReadLine();
-                        if (line is not null)
+            if (line is not null)
             {
                 // character details are separated with comma(,)
                 string[] characterDetails = line.Split(',');
@@ -46,7 +49,7 @@ else
     {
         logger.Error(ex.Message);
     }
-   string? choice;
+    string? choice;
     do
     {
         // display choices to user
@@ -61,11 +64,11 @@ else
         if (choice == "1")
         {
             // Add Character
-                       Console.WriteLine("Enter new character name: ");
+            Console.WriteLine("Enter new character name: ");
             string? Name = Console.ReadLine();
             if (!string.IsNullOrEmpty(Name))
             {
-                                // check for duplicate name
+                // check for duplicate name
                 List<string> LowerCaseNames = Names.ConvertAll(n => n.ToLower());
                 if (LowerCaseNames.Contains(Name.ToLower()))
                 {
@@ -75,10 +78,10 @@ else
                 {
                     // generate id - use max value in Ids + 1
                     UInt64 Id = Ids.Max() + 1;
-                                        // input character description
+                    // input character description
                     Console.WriteLine("Enter description:");
                     string? Description = Console.ReadLine();
-                                        // Console.WriteLine($"{Id}, {Name}, {Description}");
+                    // Console.WriteLine($"{Id}, {Name}, {Description}");
                     // create file from data
                     StreamWriter sw = new(file, true);
                     sw.WriteLine($"{Id},{Name},{Description}");
