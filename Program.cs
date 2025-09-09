@@ -41,6 +41,11 @@ else
                 Names.Add(characterDetails[1]);
                 // 3rd array element contains character description
                 Descriptions.Add(characterDetails[2]);
+                // 4rd array element contains character description etc...
+                Species.Add(characterDetails[3]);
+                FirstAppearance.Add(characterDetails[4]);
+                YearCreated.Add(Int32.Parse(characterDetails[5]));
+
             }
         }
         sr.Close();
